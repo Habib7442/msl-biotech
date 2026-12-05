@@ -28,7 +28,7 @@ export const productType = defineType({
       name: "slug",
       title: "URL Slug",
       type: "slug",
-      description: "Used in the product page URL, e.g. mslbiotech.com/products/flemosel-tablets",
+      description: "Used in the product page URL, e.g. www.mslbiotechs.in/products/flemosel-tablets",
       options: { source: "name", maxLength: 96 },
       validation: (Rule) => Rule.required(),
     }),

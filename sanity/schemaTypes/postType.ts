@@ -14,7 +14,7 @@ export const postType = defineType({
       name: "slug",
       title: "URL Slug",
       type: "slug",
-      description: "mslbiotech.in/blog/<slug>",
+      description: "mslbiotechs.in/blog/<slug>",
       options: { source: "title", maxLength: 96 },
       validation: (Rule) => Rule.required(),
     }),

@@ -53,7 +53,7 @@ function deleteAnalyticsCookies() {
     .map((c) => c.split("=")[0].trim())
     .filter((name) => name === "_ga" || name.startsWith("_ga_") || name === "_gid");
   const host = window.location.hostname;
-  // GA sets cookies on the top-level domain (".mslbiotech.in"); clear every level.
+  // GA sets cookies on the top-level domain (".mslbiotechs.in"); clear every level.
   const parts = host.split(".");
   const domains = new Set<string>(["", host]);
   for (let i = 0; i < parts.length - 1; i++) domains.add(`.${parts.slice(i).join(".")}`);

@@ -78,12 +78,17 @@
     - The footer "Subscribe to Health Updates" form is fake: it shows "Subscribed!" but stores and sends nothing. Either connect it to a real mailing list (and add it to the privacy policy, with consent) or remove it.
     - A lawyer should review the policy before launch.
 
+- [x] Unit 20 (2026-12-05): Domain moved to `https://www.mslbiotechs.in` (was `www.mslbiotech.in`).
+  - `SITE_URL` in `lib/seo.ts` drives canonicals, `metadataBase`, Open Graph URLs, sitemap, robots and all JSON-LD, so all of them now use the new domain. Comments and Studio field hints updated too.
+  - Admin app: `NEXT_PUBLIC_SITE_URL` default and `.env.example` now use the new domain; set it in Vercel as well.
+  - Still to do outside the code: add the domain in Vercel (www primary, bare domain 301 to www), keep the old domain 301-redirecting to the new one, add the new property in Search Console, submit `/sitemap.xml`, and run Search Console's Change of Address tool from the old property.
+
 ## In Progress
 - None.
 
 ## Next Up
 - A separate custom admin panel now exists at `E:\Web Dev\msl_biotech-admin` (built 2026-10-23 from the client spec "Website Developer Requirements: SEO, Products, Admin, Reviews"). It writes to this site's Sanity dataset: products (+ `sku`, `status`, `seo`), `post` (blog), private `review.*` documents, `siteSettings` (SEO defaults, redirects) and a private activity log. Unit 17 wired all of it into this site.
-- **Deploy checklist:** in Vercel, set `SANITY_API_WRITE_TOKEN` (needed for reviews) and `SANITY_REVALIDATE_SECRET` (same value as the admin's) on this project. Then, optionally, create a Sanity webhook (POST `https://www.mslbiotech.in/api/revalidate`, projection `{_type}`, same secret) so Studio edits refresh instantly too.
+- **Deploy checklist:** in Vercel, set `SANITY_API_WRITE_TOKEN` (needed for reviews) and `SANITY_REVALIDATE_SECRET` (same value as the admin's) on this project. Then, optionally, create a Sanity webhook (POST `https://www.mslbiotechs.in/api/revalidate`, projection `{_type}`, same secret) so Studio edits refresh instantly too.
 - **Lint cleanup (not started):** make `npm run lint` pass. These are the 9 errors and 4 warnings recorded in `context/specs/17-admin-integration.md` → Verification, each with its required fix:
   - `react/no-unescaped-entities` (8 errors). Replace the character with its entity (or a typographic one); the visible text stays the same:
     - `app/about/page.tsx:145`: `India's` → `India&apos;s`

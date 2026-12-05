@@ -8,14 +8,14 @@ export function normalizePath(path: string) {
   return (path.length > 1 ? path.replace(/\/+$/, "") : path).toLowerCase();
 }
 
-/** "www.mslbiotech.in" and "mslbiotech.in" → "mslbiotech.in". */
+/** "www.mslbiotechs.in" and "mslbiotechs.in" → "mslbiotechs.in". */
 const siteKey = (url: URL) => url.hostname.toLowerCase().replace(/^www\./, "");
 
 /**
  * True when `target` is this website under any of its addresses. Vercel
  * 301-redirects the bare domain to www (lib/seo.ts), and http goes to https,
- * so https://mslbiotech.in/x and http://www.mslbiotech.in/x both land back on
- * https://www.mslbiotech.in/x. The host serving the request (e.g. a preview
+ * so https://mslbiotechs.in/x and http://www.mslbiotechs.in/x both land back on
+ * https://www.mslbiotechs.in/x. The host serving the request (e.g. a preview
  * URL or localhost) counts too.
  */
 function isThisSite(target: URL, current: URL) {
